@@ -9,8 +9,8 @@
 >  
 > - Full global dataset (`data/charging_station.csv`)  
 > - ML-ready compact file (`data/charging_station_ml.csv`)  
-> - Country & world roll-ups (`data/data/country_summary.csv`, `data/data/world_summary.csv`)  
-> - EV models companion file (`data/data/ev_models.csv`)  
+> - Country & world roll-ups (`data/country_summary.csv`, `data/world_summary.csv`)  
+> - EV models companion file (`data/ev_models.csv`)  
 
 ---
 
@@ -40,11 +40,11 @@ One row per charging site (**11 columns**):
 Simplified **7-column** version, deduplicated and compact for direct ML training.  
 
 ### Helper files
-- `data/data/country_summary.csv` — per-country counts & max power  
-- `data/data/world_summary.csv` — quick global roll-up  
+- `data/country_summary.csv` — per-country counts & max power  
+- `data/world_summary.csv` — quick global roll-up  
 
 ### Companion file
-- `data/data/ev_models.csv` — EV models (make, model, market regions, powertrain, first year, body style, origin country)  
+- `data/ev_models.csv` — EV models (make, model, market regions, powertrain, first year, body style, origin country)  
 
 ---
 
@@ -68,7 +68,7 @@ Simplified **7-column** version, deduplicated and compact for direct ML training
 ---
 
 ## 🪪 License
-Contains data © Open Charge Map (CC BY-SA 4.0).  
+Contains data © Open Charge Map contributors (CC BY 4.0).  
 Processed and released by Tarek Masryo (© 2025) under CC BY 4.0 International.
 
  
@@ -80,7 +80,7 @@ Processed and released by Tarek Masryo (© 2025) under CC BY 4.0 International.
 - Map global coverage and fast-DC availability  
 - Train clustering or forecasting models using ML-ready file  
 - Build dashboards and visualizations (Streamlit, Plotly, Mapbox)  
-- Combine with `data/data/ev_models.csv` to study **supply vs demand**  
+- Combine with `data/ev_models.csv` to study **supply vs demand**  
 
 ---
 
