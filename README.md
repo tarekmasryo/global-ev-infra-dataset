@@ -37,24 +37,34 @@ One row per charging site (**11 columns**):
 - `is_fast_dc` (bool): `true` if `power_kw ≥ 50`  
 
 ### ML-ready file — `data/charging_station_ml.csv`  
-Simplified **7-column** version, deduplicated and compact for direct ML training.  
+One row per city, state, and country (**58,642 rows × 17 columns**), with site and port counts, fast-charging shares, power stats, and fast/ultra flags.  
 
 ### Helper files
-- `data/country_summary.csv` — per-country counts & max power  
-- `data/world_summary.csv` — quick global roll-up  
+- `data/country_summary.csv` — per-country site and port counts, with fast-charging shares  
+- `data/world_summary.csv` — per-country roll-up with extra power and fast/ultra counts  
 
 ### Companion file
-- `data/ev_models.csv` — EV models (make, model, market regions, powertrain, first year, body style, origin country)  
+- `data/ev_models.csv` — EV models (make, model, market regions, powertrain, first year, body style, origin country, age in 2025)  
 
 ---
 
 ## 🔎 Key Statistics
 
 * **Fast-DC share (≥50 kW):** ~21% of sites  
-* **Ports per site:** min **1**, median **11**, mean **35.2**, max **3,160**  
-* **Max power (kW):** min **1.2**, median **22**, mean **54.3**, max **2,500**  
+* **Ports per site:** median **1**, mean **1.96**, max **503**  
+* **Max power (kW):** median **11**, mean **31.0**, max **1,000** (without one invalid record, listed below)  
 * **Top countries by site count:**  
   **US** 82,138 • **GB** 26,825 • **DE** 23,373 • **ES** 17,825 • **CA** 16,490 • **FR** 13,820 • **IT** 10,354 • **NL** 8,091 • **SE** 4,953 • **NO** 4,790  
+
+---
+
+## ⚠️ Known data issues
+
+A few values need filtering before you compute port or power statistics:
+
+- One site has a negative port count (`-4`) and 14 sites have zero ports.
+- One site lists `power_kw` as 1,000,000 (`id` 311284). Without it, the mean is 31.0 kW and the maximum is 1,000 kW.
+- `power_kw` is missing for 4,660 sites, which have `power_class` set to `UNKNOWN`.
 
 ---
 
@@ -99,12 +109,13 @@ print(top15)
 # Share of fast-DC sites (≥50 kW)
 fast_dc_share = (df["is_fast_dc"]).mean()
 print("Fast-DC share:", round(fast_dc_share, 3))
+```
 
 ---
 
 ## Related Repositories
-- 🔍 [EV Charging EDA](https://github.com/tarekmasryo/ev-charging-eda)
 - 📊 [EV Charging Dashboard](https://github.com/tarekmasryo/ev-charging-dashboard)
+
 ---
 
 ## ✅ Data integrity
