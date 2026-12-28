@@ -1,26 +1,55 @@
 table,column,type,description
-charging_stations_world,id,int,Unique station ID (Open Charge Map)
-charging_stations_world,name,str,Station name
-charging_stations_world,city,str,City name (may be "UNKNOWN")
-charging_stations_world,country_code,str,ISO-2 country code (uppercase)
-charging_stations_world,state_province,str,State/Province (may be "UNKNOWN")
-charging_stations_world,latitude,float,WGS84 latitude
-charging_stations_world,longitude,float,WGS84 longitude
-charging_stations_world,ports,int,Number of charging points / connectors
-charging_stations_world,power_kw,float,Maximum charging power in kW
-charging_stations_world,power_class,str,Derived category (slow/fast/hpc)
-charging_stations_world,is_fast_dc,bool,True if power_kw >= 50
+charging_station,id,int,Unique station ID (Open Charge Map)
+charging_station,name,str,Station name
+charging_station,city,str,"City name (may be ""UNKNOWN"")"
+charging_station,state_province,str,"State or province (may be ""UNKNOWN"")"
+charging_station,country_code,str,ISO-2 country code (uppercase)
+charging_station,latitude,float,WGS84 latitude
+charging_station,longitude,float,WGS84 longitude
+charging_station,ports,int,Number of charging points at the site
+charging_station,power_kw,float,"Maximum charging power in kW (empty for 4,660 sites)"
+charging_station,power_class,str,"Class derived from power_kw: AC_L1, AC_L2, AC_HIGH, DC_FAST, DC_ULTRA, or UNKNOWN, with the range in the label"
+charging_station,is_fast_dc,bool,True if power_kw >= 50
+charging_station_ml,country_code,str,ISO-2 country code (uppercase)
+charging_station_ml,state_province,str,"State or province (may be ""UNKNOWN"")"
+charging_station_ml,city,str,"City name (may be ""UNKNOWN"")"
+charging_station_ml,latitude,float,Mean latitude of the sites
+charging_station_ml,longitude,float,Mean longitude of the sites
+charging_station_ml,station_count,int,Number of charging sites
+charging_station_ml,port_count,int,Total number of ports
+charging_station_ml,fast_station_count,int,Sites with is_fast_dc true
+charging_station_ml,fast_port_count,int,Ports at those sites
+charging_station_ml,fast_station_share,float,fast_station_count / station_count
+charging_station_ml,fast_port_share,float,fast_port_count / port_count (empty when there are no ports)
+charging_station_ml,max_power_kw,float,Highest power_kw among the sites (empty when no site reports power)
+charging_station_ml,median_power_kw,float,Median power_kw of the sites (empty when no site reports power)
+charging_station_ml,dc_fast_station_count,int,Sites with power_kw >= 50
+charging_station_ml,dc_ultra_station_count,int,Sites with power_kw >= 150
+charging_station_ml,has_fast_dc,int,"1 if dc_fast_station_count > 0, else 0"
+charging_station_ml,has_ultra_dc,int,"1 if dc_ultra_station_count > 0, else 0"
 country_summary,country_code,str,ISO-2 country code (uppercase)
-country_summary,stations,int,Number of charging stations in country
-world_summary,countries,int,Number of countries in snapshot
-world_summary,stations,int,Number of stations in snapshot
-world_summary,ports_sum,float,Total number of ports (sum)
-world_summary,power_kw_max,float,Max observed power_kw
-world_summary,fast_dc_share,float,Share of stations flagged fast DC
+country_summary,country,str,Country name
+country_summary,station_count,int,Number of charging sites
+country_summary,port_count,int,Total number of ports
+country_summary,fast_station_share,float,fast_station_count / station_count
+country_summary,fast_port_share,float,fast_port_count / port_count
+world_summary,country_code,str,ISO-2 country code (uppercase)
+world_summary,country,str,Country name
+world_summary,station_count,int,Number of charging sites
+world_summary,port_count,int,Total number of ports
+world_summary,fast_station_count,int,Sites with is_fast_dc true
+world_summary,fast_port_count,int,Ports at those sites
+world_summary,fast_station_share,float,fast_station_count / station_count
+world_summary,fast_port_share,float,fast_port_count / port_count
+world_summary,max_power_kw,float,Highest power_kw among the sites
+world_summary,median_power_kw,float,Median power_kw of the sites
+world_summary,dc_fast_station_count,int,Sites with power_kw >= 50
+world_summary,dc_ultra_station_count,int,Sites with power_kw >= 150
 ev_models,make,str,Manufacturer
 ev_models,model,str,Model name
-ev_models,market_regions,str,Regions where model is sold
-ev_models,powertrain,str,BEV/PHEV/etc
+ev_models,market_regions,str,Regions where the model is sold
+ev_models,powertrain,str,Powertrain type (BEV for every row)
 ev_models,first_year,int,First model year
-ev_models,body_style,str,Sedan/SUV/etc
+ev_models,body_style,str,"Body style, such as Sedan or SUV"
 ev_models,origin_country,str,Manufacturer country
+ev_models,age_2025,int,2025 minus first_year

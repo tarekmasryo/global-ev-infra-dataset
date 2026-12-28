@@ -1,5 +1,10 @@
 # Changelog — EV Charging Stations Dataset
 
+## Unreleased
+- Corrected the README statistics, the ML table shape, and the helper file descriptions.
+- Rewrote both data dictionaries to match the columns in `data/`.
+- Listed known data issues. The data files did not change.
+
 ## v1.0.3 (2026-02-09)
 - Fix scripts linting (import order + line length).
 - Restore `validate_dataset.py` CLI entrypoint and success output.
